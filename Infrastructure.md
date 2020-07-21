@@ -4,7 +4,7 @@
 
 All physics processes and all models have common data (energy limits, applicable particles) and operations (cross section calculations, finding applicable processes and models, applying cutoffs). Take advantage of this as much as possible (more shared operations -> higher track parallelism).
 
-*Process*: (Insert good definition here)
+*Process*: an observed phenomenon
 
 *Model*: mathematical description of a process
 
