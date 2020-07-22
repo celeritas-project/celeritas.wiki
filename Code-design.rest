@@ -25,7 +25,8 @@ Primary components
 ------------------
 
 - Simulation (manage events, relationships between tracks, simulation time,
-  actions, random number generation)
+  actions)
+- Random (RNG state for the tracks)
 - Geometry (model the real-world detector setup)
 - Propagation (move through the geometry in a field)
 - Materials (map physical volumes to atomic components)
@@ -39,6 +40,36 @@ The simulation is responsible for choosing which action a particle undergoes.
 It maintains a count of the accumulated simulation time since the event and
 the accumulated path length of a track.
 
+- Initialize tracks from events
+- Initialize tracks from secondaries
+- Stepping loop: choose next interaction
+
+Classes
+-------
+
+A
+
+Random
+======
+
+Contains parallel pseudorandom number generators and distributions that use
+those generators.
+
+Classes
+-------
+
+RngEngine
+
+- Maybe rename to RngEngineTrackView? Since this is the engine specific to a
+  track. It still acts like a standard library "engine" locally.
+
+Distributions
+
+- All have constructors that take the distribution parameters, and have an
+  ``operator()`` that returns a ``result_type`` given an ``template<class
+  Engine>``.
+
+
 Geometry
 ========
 
@@ -49,12 +80,16 @@ GeoTrackView (device)
 
 - Provide access to (and modify) the geometry state of a particle on the device
 
+[describe other classes in use]
+
 Propagation
 ===========
 
 Connections
 -----------
 
+Random
+  Requires random number generation to sample physics
 Geometry
   Field value depends on spatial position, and the Propagator moves the
   particle through space.
@@ -79,14 +114,21 @@ FieldPropagator (device functor)
 Materials
 =========
 
+Describes the atomic composition of a particular volume space. Each material is
+assumed to be completely homogeneous.
 
+Classes
+-------
+
+MaterialParams
+
+- Contains a list of individual materials, each of which has elements/nuclides
+  and mass/number densities.
 
 Physics
 =======
 
-The physics models physical interactions and properties. It interacts with the
-geometry through the particle *direction* and with the materials through the
-*matid*.
+The physics models physical interactions and properties.
 
 Connections
 -----------
@@ -109,6 +151,9 @@ Process
 Model
   A mathematical description of a process
 
+I think "decay" processes (``AtRestDoIt``) should be handled separately
+from processes that depend on path length.
+
 Classes
 -------
 
@@ -124,6 +169,10 @@ ParticleState
 ParticleTrackView (device)
 
 - Combine Params and State for an interface to derivative quantities: momentum, speed, ...
+
+SecondaryStackAllocator
+
+- Allocate space on a shared stack for secondaries.
 
 Interactor: Encapsulates DoIt method of a process. Each of these will
 have to be hand-coded.
@@ -173,6 +222,7 @@ PhysicsState
 -  Flag (?) indicating the process Interactor successfully sampled
    secondaries
 
+
 Execution sequence
 ------------------
 
@@ -201,6 +251,9 @@ Kernel: cutoffs
 Detectors
 =========
 
+Calculate/store/write out energy deposition (and other quantities as necessary)
+in particular volumes of space.
+
 Connections
 -----------
 
@@ -209,3 +262,5 @@ Simulation
 
 Classes
 -------
+
+DetectorParams
