@@ -44,11 +44,6 @@ the accumulated path length of a track.
 - Initialize tracks from secondaries
 - Stepping loop: choose next interaction
 
-Classes
--------
-
-A
-
 Random
 ======
 
@@ -88,8 +83,6 @@ Propagation
 Connections
 -----------
 
-Random
-  Requires random number generation to sample physics
 Geometry
   Field value depends on spatial position, and the Propagator moves the
   particle through space.
@@ -133,6 +126,8 @@ The physics models physical interactions and properties.
 Connections
 -----------
 
+Random
+  Requires random number generation to sample physics
 Geometry
   Interactions change direction, so the physics takes an incident direction and
   calculates updated directions as well as the exiting directions of any
@@ -180,22 +175,22 @@ have to be hand-coded.
 -  Sample (or hardcode) number of secondaries
 -  Sample secondaries into SecondaryStack, return Interaction
 
-PhysicsTableDef: physics data
+ValueGridDef: quantities stored on an increasing grid, to be interpolated between grid points
 
--  Energy grid
--  Value grid
--  Interpolation method enum (e.g. linear, log, semilog-x, …)
+-  Abscissa grid (energy)
+-  Ordinate grid (cross section or other quantity)
+-  Interpolation method enum (e.g. linear, log, semilog-x, spline (?), …)
 -  Lookup acceleration option/data (e.g. known log-E grid)
 
-PhysicsTableView: device lookup for physics data
+ValueGridView: device lookup for an energy/value physics data (replaces PhysicsVector)
 
--  Take physics table def by reference
--  Use interpolator classes to calculate values
+- Take ValueGridPointers
+- Use interpolator classes to calculate values given energy
 
 ModelDef: storage for basic physics properties
 
 -  Applicable particle/energy range (?)
--  Set of TableDef for the various cross section types
+-  Map quantities (sigma, dE/dx) to ValueGridDef
 
 ProcessDef: simple attributes common to all processes
 
