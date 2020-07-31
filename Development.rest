@@ -1,8 +1,6 @@
 Core guidelines
 ===============
 
-In which the author writes his first manifesto since probably high school.
-
 Maximize encapsulation
 ----------------------
 
@@ -178,6 +176,9 @@ Some files have special extensions:
 - ``.test.cc`` are unit test executables corresponding to the main ``.cc``
   file. These should only be in the main ``/test`` directory.
 
+If there are only a few short inline methods (and especially if it's for a small
+class) they can be included at the bottom of the main header file under a suitable
+separator that demarcates the declarations from the definitions.
 
 Variable names
 --------------
@@ -237,13 +238,18 @@ Pointers
   use newer implementations of the C++ standard.
 
 TrackView
-  Device-compatible class that provides read/write access to the data for a
+  Device-instantiated class that provides read/write access to the data for a
   single track, in the spirit of `std::string_view` which adds functionality to
   data owned by someone else. It combines the state variables and model
   parameters into a single class. The constructor always takes const references
   to ParamsPointers and StatePointers as well as the track ID. It encapsulates
   the storage/layout of the state and parameters, as well as what (if any) data
   is cached in the state.
+
+View
+  Device-instantiated class with read/write access for data shared across threads.
+  For example, allocation for Secondary particles is performed on device, but the
+  data is not specific to a thread.
 
 .. example::
 
