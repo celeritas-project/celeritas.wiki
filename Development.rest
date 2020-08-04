@@ -97,7 +97,7 @@ Symbol names
 ------------
 
 Functions should be verbs; classes should be names. As in standard Python
-(PEP-8-compliant) code, classes should use ``CapWordsStyle`` and variables
+(PEP-8-compliant) code, classes should use ``CapWordsStyle`` and variables use
 ``snake_case_style``.
 
 Functors (classes whose instances act like a function) should be an *agent
@@ -107,6 +107,11 @@ verb. For example::
    ModelEvaluator evaluate_something(parameters...);
    auto result = evaluate_something(arguments...);
 
+There are many opportunities to use `OpaqueId` in GPU code to indicate
+indexing into particular vectors. To maintain consistency, we let an
+index into a vector of `Foo` have a corresponding OpaqueId type::
+
+    using FooId = OpaqueId<Foo>;
 
 File names
 ----------
