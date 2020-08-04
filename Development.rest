@@ -104,7 +104,7 @@ Functors (classes whose instances act like a function) should be an *agent
 noun*: the noun form of an action verb. Instances of a functor should be a
 verb. For example::
 
-   ModelEvaluator evaluate_something(parameters...);
+    ModelEvaluator evaluate_something(parameters...);
    auto result = evaluate_something(arguments...);
 
 There are many opportunities to use `OpaqueId` in GPU code to indicate
@@ -112,6 +112,8 @@ indexing into particular vectors. To maintain consistency, we let an
 index into a vector of `Foo` have a corresponding OpaqueId type::
 
     using FooId = OpaqueId<Foo>;
+
+and ideally be defined either immediately after `Foo` or in a `Types.hh` file.
 
 File names
 ----------
