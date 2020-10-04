@@ -104,7 +104,7 @@ Functors (classes whose instances act like a function) should be an *agent
 noun*: the noun form of an action verb. Instances of a functor should be a
 verb. For example::
 
-    ModelEvaluator evaluate_something(parameters...);
+   ModelEvaluator evaluate_something(parameters...);
    auto result = evaluate_something(arguments...);
 
 There are many opportunities to use `OpaqueId` in GPU code to indicate
@@ -114,6 +114,12 @@ index into a vector of `Foo` have a corresponding OpaqueId type::
     using FooId = OpaqueId<Foo>;
 
 and ideally be defined either immediately after `Foo` or in a `Types.hh` file.
+Some OpaqueId types may have only a "symbolic" corresponding type, in which case
+a tag struct can be be defined inline::
+
+   using BarId = OpaqueId<struct Bar>;
+
+
 
 File names
 ----------
@@ -192,8 +198,9 @@ Variable names
 
 Generally speaking, variables should have short lifetimes and should be
 self-documenting. Avoid shorthand and "transliterated" mathematical
-expressions: prefer ``constants::avogadro`` to ``N_A`` or express the constant
-functionally with ``atoms_per_mole``.
+expressions: prefer ``constants::na_avogadro`` to ``N_A`` or express the constant
+functionally with ``atoms_per_mole``. Physical constants should try to have the symbol
+concatenated to the context or meaning (e.g. `c_light` or `h_planck`).
 
 Use scoped enumerations (``enum class``) where possible (named like classes) so
 their values can safely be named like member variables (lowercase with
