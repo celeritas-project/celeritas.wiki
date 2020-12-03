@@ -76,8 +76,8 @@ Setup:
    processes: loop over processes that apply to the particle, storing
    and accumulating the cross sections at the current energy in the current
    material. Calculate (from cross section and remaining MFP) and locally
-   store the distance to the interaction. Save the CPL of the interaction to
-   the state data.
+   store the distance to the interaction. Save the cumulative path length 
+   (CPL) of the interaction to the state data.
 3. Calculate step limiters for applicable energy loss processes. Locally
    (within the kernel) find the minimum step length over these and the minimum
    distance to the next interaction.
