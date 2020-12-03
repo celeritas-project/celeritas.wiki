@@ -9,6 +9,8 @@
   of tracks from primaries/secondaries, nor on output of hits etc., so
   the device/host transfers are limited.
 
+There will be many ways we can restructure kernels (combining or extracting), and several "optimizations" I've proposed here can be omitted for a first pass.
+
 ## Restrictions
 
 We start based on the standard EM physics models and processes and don't worry
@@ -33,6 +35,8 @@ truly "at rest" process should be a valid energy range, so I suggest ranges be
 open on the lower end and closed on the upper end. This choice also might make
 threshold reactions less problematic (avoiding potential zeros in the exiting
 particle's energy).
+
+The EM processes have only "instantaneous" at rest process, rather than competing decay channels, so some of the stuff about decays here can be removed for the simple first pass. 
 
 ## Step lengths
 
