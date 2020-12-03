@@ -203,6 +203,7 @@ State change:
 4. Update the interaction time for at-rest particles. We should be able to
    reuse the "remaining interaction lengths" sampled in the first kernel,
    dividing by the total calculated decay constant.
+5. Reduce physical path length and remaining mean free path.
 
 ## Discrete model selection
 
