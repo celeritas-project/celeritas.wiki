@@ -85,13 +85,27 @@ Style guidelines
 Having a consistent code style makes it more readable and maintainable. (For
 example, you don't have to guess whether a symbol is a function or class.)
 
+As a historical note, many of the style conventions in Celeritas derive from
+the `Draco project style`_ of which `Tom Evans`_ was primary author and which
+became the style standard for the GPU-enabled Monte Carlo code `Shift`_.
+
+.. _Draco project style: https://github.com/lanl/Draco/wiki/Style-Guide
+.. _Tom Evans: https://github.com/tmdelellis
+.. _Shift: https://doi.org/10.1016/j.anucene.2019.01.012
+
 Formatting
 ----------
 
 Formatting is determined by the clang-format file inside the top-level
 directory. One key restriction is the 80-column limit, which enables multiple
 code windows to be open side-by-side. Generally, statements longer than 80
-columns should be broken into sub-expressions for improved readability anyway.
+columns should be broken into sub-expressions for improved readability anyway
+-- the ``auto`` keyword can help a lot with this.
+
+There's a certain amount of decorations (separators, doxygen comment structure,
+etc.) that is standard throughout the code. Use the ``celeritas-gen.py`` script
+(in the ``scripts/dev`` directory) to generate skeletons for new files, and use
+existing source code as a guide to how to structure the decorations.
 
 Symbol names
 ------------
@@ -118,7 +132,6 @@ Some OpaqueId types may have only a "symbolic" corresponding type, in which case
 a tag struct can be be defined inline::
 
    using BarId = OpaqueId<struct Bar>;
-
 
 
 File names
@@ -190,7 +203,8 @@ Some files have special extensions:
   file. These should only be in the main ``/test`` directory.
 
 If there are only a few short inline methods (and especially if it's for a small
-class) they can be included at the bottom of the main header file under a suitable
+class) they can be included at the bottom of the main header file under a
+suitable
 separator that demarcates the declarations from the definitions.
 
 Variable names
@@ -198,9 +212,10 @@ Variable names
 
 Generally speaking, variables should have short lifetimes and should be
 self-documenting. Avoid shorthand and "transliterated" mathematical
-expressions: prefer ``constants::na_avogadro`` to ``N_A`` or express the constant
-functionally with ``atoms_per_mole``. Physical constants should try to have the symbol
-concatenated to the context or meaning (e.g. `c_light` or `h_planck`).
+expressions: prefer ``constants::na_avogadro`` to ``N_A`` (or express the
+constant functionally with ``atoms_per_mole``) and use ``atomic_number``
+instead of ``Z``. Physical constants should try to have the symbol concatenated
+to the context or meaning (e.g. `c_light` or `h_planck`).
 
 Use scoped enumerations (``enum class``) where possible (named like classes) so
 their values can safely be named like member variables (lowercase with
@@ -219,7 +234,7 @@ Store
   Generic name for a class that manages GPU data by means of a host class,
   using ``celeritas::DeviceVector`` (or ``thrust`` or ``VecGeom`` wrappers as
   needed) to manage the on-device data. Use DeviceVectors for containers that
-  don't need to be resized or initialized (i.e. have "plain old data").
+  don't need special initialization (i.e. have "plain old data").
 
 Params (model parameters)
   Provide a CPU-based interface to manage and provide access to constant shared
@@ -261,7 +276,8 @@ TrackView
   is cached in the state.
 
 View
-  Device-instantiated class with read/write access for data shared across threads.
+  Device-instantiated class with read/write access for data shared across
+  threads. 
   For example, allocation for Secondary particles is performed on device, but the
   data is not specific to a thread.
 
