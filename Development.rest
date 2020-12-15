@@ -79,6 +79,27 @@ offers good suggestions.
 .. _ISO C++ guidelines: http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines
 .. _Google style guide: https://google.github.io/styleguide/cppguide.html
 
+
+Test thoroughly
+---------------
+
+Functions should use programmatic assertions whenever assumptions are made:
+
+- Use the ``REQUIRE(x)`` assertion macro to test preconditions about incoming data or
+  initial internal states
+- Use ``CHECK(x)`` to express an assumption internal to a function (e.g. "this index
+  is not out of range of the array")
+- Use ``ENSURE(x)`` to mark expectations about data being returned from a function and
+  side effects resulting from the function.
+
+Each class must be thoroughly tested with an independent unit test in the `test` directory.
+For complete coverage, each function of the class must have at least as many tests as
+the number of possible code flow paths (cylcomatic complexity).
+
+Implementation detail classes (in the ``celeritas::detail`` namespace, in ``detail/``
+subdirectories) are exempt from the testing requirement, but testing the detail classes is
+a good way to simplify edge case testing compared to testing the higher-level code.
+
 Style guidelines
 ================
 
@@ -132,7 +153,6 @@ Some OpaqueId types may have only a "symbolic" corresponding type, in which case
 a tag struct can be be defined inline::
 
    using BarId = OpaqueId<struct Bar>;
-
 
 File names
 ----------
