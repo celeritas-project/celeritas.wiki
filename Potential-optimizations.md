@@ -1,0 +1,1 @@
+- Returning early from interact kernels *before* constructing thread views (@pcanal)
