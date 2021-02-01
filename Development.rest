@@ -245,6 +245,21 @@ Use scoped enumerations (``enum class``) where possible (named like classes) so
 their values can safely be named like member variables (lowercase with
 underscores).
 
+Function arguments and return values
+------------------------------------
+
+- Always pass value types for arguments when the data is small (``sizeof(arg) <= sizeof(void*)``). Using values instead of pointers/references allows the compiler to optimize better. If the argument is nontrivial but you need to make a local copy anyway, it's OK to make the function argument a value (and use ``std::move`` internally as needed, but this is a more complicated topic).
+- In general, avoid ``const`` values (e.g. ``const int``), because the decision to modify a local variable or not is an implementation detail of the function, not part of its interface.
+- Use const *references* for types that are nontrivial and that you only need to access or pass to other const-reference functions.
+- Prefer return values or structs rather than mutable function arguments. This makes it clear that there are no preconditions on the input value's state.
+- In Celeritas we use the google style of passing mutable pointers instead of mutable references, so that it's more obvious to the calling code that a value is going to be modified. Add ``CELER_EXPECT(input);`` to make it clear that the pointer needs to be valid, and add any other preconditions.
+- Host-only (e.g., runtime setup) code should almost never return raw pointers; use shared pointers instead to make the ownership semantics clear. When interfacing with older libraries such as Geant4, try to use ``unique_ptr`` and its ``release``/``get`` semantics to indicate the transfer of pointer ownership.
+
+Memory is always managed from host code, since on-device data management can be tricky and inefficient. There are no shared or unique pointers, but there is less of a need because memory management semantics are clearer. Device code has exceptions from the rules above:
+- In low-level device-compatible code (such as a ``TrackView``), it is OK to return a ``const`` pointer from a function to indicate that the result may be undefined (i.e., the pointer is null) or a non-owning **reference** to valid memory.
+- The rule of passing references to complex data does not apply to CUDA ``__global__`` kernels, because device code cannot accept references to host memory. Instead, kernels parameters should copy by value or provide raw pointers to device memory. Indicate that the argument should not be used inside the kernel can prefix it with ``const``, so the CUDA compiler places the argument in ``__constant__`` memory rather than taking up register space.
+
+
 Odds and ends
 -------------
 
