@@ -256,6 +256,7 @@ Function arguments and return values
 - Host-only (e.g., runtime setup) code should almost never return raw pointers; use shared pointers instead to make the ownership semantics clear. When interfacing with older libraries such as Geant4, try to use ``unique_ptr`` and its ``release``/``get`` semantics to indicate the transfer of pointer ownership.
 
 Memory is always managed from host code, since on-device data management can be tricky and inefficient. There are no shared or unique pointers, but there is less of a need because memory management semantics are clearer. Device code has exceptions from the rules above:
+
 - In low-level device-compatible code (such as a ``TrackView``), it is OK to return a ``const`` pointer from a function to indicate that the result may be undefined (i.e., the pointer is null) or a non-owning **reference** to valid memory.
 - The rule of passing references to complex data does not apply to CUDA ``__global__`` kernels, because device code cannot accept references to host memory. Instead, kernels parameters should copy by value or provide raw pointers to device memory. Indicate that the argument should not be used inside the kernel can prefix it with ``const``, so the CUDA compiler places the argument in ``__constant__`` memory rather than taking up register space.
 
