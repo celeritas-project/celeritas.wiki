@@ -8,3 +8,6 @@
 Reviewing the CUDA best practices guide hints at a few other potentials:
 - Use signed integers for indexing, rather than unsigned, so the compiler doesn't have to worry about overflow
 - Instead of sampling on `[0, 2pi)`, provide a function/functor that does the rotate-from-spherical by sampling on `[0, 2)` and using the special `sinpi` and `cospi` functions. (Note: use `Quantity<Revolution>` for that version to overload.)
+- For CUDA >= 11.2 [there is a `__builtin_assume` function](https://developer.nvidia.com/blog/boosting-productivity-and-performance-with-the-nvidia-cuda-11-2-c-compiler/) for hinting to the compiler. This could be added to the `Container` for array access hints, etc.
+- Maybe we can use `__builtin_assume(__isGlobal(p))` in the Container to help the optimizer realize the data are all to global memory?
+- Add [special cases for RNG sampler](https://github.com/celeritas-project/cuda-test-snippets/tree/master/celer-rng-uniform) to avoid extra unnecessary instructions/zero-adds
