@@ -7,4 +7,4 @@
 
 Reviewing the CUDA best practices guide hints at a few other potentials:
 - Use signed integers for indexing, rather than unsigned, so the compiler doesn't have to worry about overflow
-- Instead of sampling on `[0, 2pi)`, provide a function/functor that does the rotate-from-spherical by sampling on `[0, 2)` and using the special `sinpi` and `cospi` functions.
+- Instead of sampling on `[0, 2pi)`, provide a function/functor that does the rotate-from-spherical by sampling on `[0, 2)` and using the special `sinpi` and `cospi` functions. (Note: use `Quantity<Revolution>` for that version to overload.)
