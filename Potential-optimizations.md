@@ -8,6 +8,7 @@
 - [ ] Add an iterator facade class for accessing "global" `Collection` data that calls `ldg__` for const-reference access.
 - [ ] Maybe we can use `__builtin_assume(__isGlobal(p))` in the Container to help the optimizer realize the data are all to global memory?
 - [ ] Add [special cases for RNG sampler](https://github.com/celeritas-project/cuda-test-snippets/tree/master/celer-rng-uniform) to avoid extra unnecessary instructions/zero-adds
+- [ ] Store `log(energy)` in particle track and use for lookups in energy grid etc. (define Quantity<LogMevEnergy>)
 
 Reviewing the CUDA best practices guide hints at a few other potentials:
 - [ ] Use signed integers for indexing, rather than unsigned, so the compiler doesn't have to worry about overflow
