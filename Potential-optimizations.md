@@ -9,6 +9,8 @@
 - [ ] Maybe we can use `__builtin_assume(__isGlobal(p))` in the Container to help the optimizer realize the data are all to global memory?
 - [ ] Add [special cases for RNG sampler](https://github.com/celeritas-project/cuda-test-snippets/tree/master/celer-rng-uniform) to avoid extra unnecessary instructions/zero-adds
 - [ ] Store `log(energy)` in particle track and use for lookups in energy grid etc. (define Quantity<LogMevEnergy>)
+- [ ] When we have a more complex demo app, try out the "preallocate one secondary" again, even though that will complicate the code.
+- [ ] If the preallocated secondary (one per thread) isn't an improvement, try adding `ThreadId` to each secondary, then have the secondary postprocessing kernel be launched in parallel over secondaries rather than primaries.
 
 Reviewing the CUDA best practices guide hints at a few other potentials:
 - [ ] Use signed integers for indexing, rather than unsigned, so the compiler doesn't have to worry about overflow
