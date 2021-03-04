@@ -11,6 +11,7 @@
 - [ ] Store `log(energy)` in particle track and use for lookups in energy grid etc. (define Quantity<LogMevEnergy>)
 - [ ] When we have a more complex demo app, try out the "preallocate one secondary" again, even though that will complicate the code.
 - [ ] If the preallocated secondary (one per thread) isn't an improvement, try adding `ThreadId` to each secondary, then have the secondary postprocessing kernel be launched in parallel over secondaries rather than primaries.
+- [ ] Define `ImplicitlySizedCollection` whose "references" only store a pointer, not a span -- for things like states that have many collections of the same size, or StackAllocator.atomic_size which has a fixed size of 1. This will reduce the amount of constant memory used (smaller kernel arguments sent at launch), but I have no idea if that could make anything faster in practice. Maybe allow the compiler to optimize better?
 
 Reviewing the CUDA best practices guide hints at a few other potentials:
 - [ ] Use signed integers for indexing, rather than unsigned, so the compiler doesn't have to worry about overflow
