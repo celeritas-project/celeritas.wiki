@@ -41,7 +41,6 @@ Exported with `geant-exporter-cat ../test/io/data/geant-exporter-data.root > out
 | e_ioni         | e+            | moller_bhabha            | dedx, range, lambda      |
 | e_brem         | e+            | e_brem_sb, e_brem_lpm    | dedx, lambda             |
 | annihilation   | e+            | e_plus_to_gg             |                          |
-|
 
 ## gamma photoelectric
 
@@ -311,6 +310,18 @@ Models: e_plus_to_gg
 | 0           | G4_Galactic                     | H                               |
 | 1           | G4_STAINLESS-STEEL              | Fe, Cr, Ni                      |
 
+## Cutoffs per material
+
+| Material ID | Name                            | Cutoffs [MeV, cm]               |
+| ----------- | ------------------------------- | ------------------------------- |
+| 0           | G4_Galactic                     | e+: 0.000990, 0.070000          |
+|             |                                 | e-: 0.000990, 0.070000          |
+|             |                                 | gamma: 0.000990, 0.070000       |
+|             |                                 | proton: 0.070000, 0.070000      |
+| 1           | G4_STAINLESS-STEEL              | e+: 0.917488, 0.070000          |
+|             |                                 | e-: 0.967990, 0.070000          |
+|             |                                 | gamma: 0.017286, 0.070000       |
+|             |                                 | proton: 0.070000, 0.070000      |
 
 ## Volumes
 
