@@ -14,6 +14,7 @@
 - [ ] Define `ImplicitlySizedCollection` whose "references" only store a pointer, not a span -- for things like states that have many collections of the same size, or StackAllocator.atomic_size which has a fixed size of 1. This will reduce the amount of constant memory used (smaller kernel arguments sent at launch), but I have no idea if that could make anything faster in practice. Maybe allow the compiler to optimize better?
 - [ ] Switch column/row ordering on cutoffs or other data structures to see if memory locality is affected.
 - [ ] Add [extra short-circuiting logic](https://github.com/celeritas-project/celeritas/pull/209#discussion_r611152570) in `use_integral_xs`
+- [ ] Specialize `celeritas::min` and `::max` to use `std::fmin`/`fmax` for real numbers -- it uses a builtin instruction rather than a conditional.
 
 Reviewing the CUDA best practices guide hints at a few other potentials:
 - [ ] Use signed integers for indexing, rather than unsigned, so the compiler doesn't have to worry about overflow
