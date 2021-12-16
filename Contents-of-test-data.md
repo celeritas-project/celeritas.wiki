@@ -42,7 +42,7 @@ Exported with `geant-exporter-cat ../test/io/data/geant-exporter-data.root > out
 
 # Processes
 
-| Process        | Particle      | Models                    | Tables                   |
+| Process        | Particle      | Models                    | Tables                   | 
 | -------------- | ------------- | ------------------------- | ------------------------ |
 | e_ioni         | e+            | moller_bhabha             | dedx, range, lambda      |
 | e_brems        | e+            | e_brems_sb                | lambda                   |
@@ -56,6 +56,28 @@ Exported with `geant-exporter-cat ../test/io/data/geant-exporter-data.root > out
 ## e+ e_ioni
 
 Models: moller_bhabha
+
+### Microscopic cross-sections
+
+moller_bhabha
+
+- G4_Galactic
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| H             | 12    | (0.00099     , 6.05e-21    ) -> (1e+08       , 2.58e-22    ) |
+
+- G4_STAINLESS-STEEL
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| Fe            | 9     | (1.23        , 3.4e-24     ) -> (1e+08       , 5.4e-24     ) |
+| Cr            | 9     | (1.23        , 3.14e-24    ) -> (1e+08       , 4.98e-24    ) |
+| Ni            | 9     | (1.23        , 3.67e-24    ) -> (1e+08       , 5.81e-24    ) |
+
+------
+
+### Macroscopic cross-sections
 
 ------
 
@@ -88,6 +110,28 @@ lambda:
 
 Models: e_brems_sb
 
+### Microscopic cross-sections
+
+e_brems_sb
+
+- G4_Galactic
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| H             | 7     | (0.00099     , 1.42e-25    ) -> (1e+03       , 1.42e-25    ) |
+
+- G4_STAINLESS-STEEL
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| Fe            | 3     | (1.23        , 0           ) -> (1e+03       , 0           ) |
+| Cr            | 3     | (1.23        , 0           ) -> (1e+03       , 0           ) |
+| Ni            | 3     | (1.23        , 0           ) -> (1e+03       , 0           ) |
+
+------
+
+### Macroscopic cross-sections
+
 ------
 
 lambda:
@@ -100,6 +144,28 @@ lambda:
 ## e- e_ioni
 
 Models: moller_bhabha
+
+### Microscopic cross-sections
+
+moller_bhabha
+
+- G4_Galactic
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| H             | 12    | (0.00099     , 4.58e-21    ) -> (1e+08       , 2.58e-22    ) |
+
+- G4_STAINLESS-STEEL
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| Fe            | 9     | (1.31        , 4.58e-24    ) -> (1e+08       , 5.05e-24    ) |
+| Cr            | 9     | (1.31        , 4.22e-24    ) -> (1e+08       , 4.66e-24    ) |
+| Ni            | 9     | (1.31        , 4.93e-24    ) -> (1e+08       , 5.44e-24    ) |
+
+------
+
+### Macroscopic cross-sections
 
 ------
 
@@ -132,6 +198,28 @@ lambda:
 
 Models: e_brems_sb
 
+### Microscopic cross-sections
+
+e_brems_sb
+
+- G4_Galactic
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| H             | 7     | (0.00099     , 2.01e-25    ) -> (1e+03       , 2.01e-25    ) |
+
+- G4_STAINLESS-STEEL
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| Fe            | 3     | (1.31        , 7.35e-27    ) -> (1e+03       , 7.35e-27    ) |
+| Cr            | 3     | (1.31        , 5.95e-27    ) -> (1e+03       , 5.95e-27    ) |
+| Ni            | 3     | (1.31        , 8.93e-27    ) -> (1e+03       , 8.93e-27    ) |
+
+------
+
+### Macroscopic cross-sections
+
 ------
 
 lambda:
@@ -144,6 +232,28 @@ lambda:
 ## gamma compton
 
 Models: klein_nishina
+
+### Microscopic cross-sections
+
+klein_nishina
+
+- G4_Galactic
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| H             | 12    | (0.00099     , 8.9e-26     ) -> (1e+08       , 2.8e-32     ) |
+
+- G4_STAINLESS-STEEL
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| Fe            | 11    | (0.0209      , 1.13e-23    ) -> (1e+08       , 7.3e-31     ) |
+| Cr            | 11    | (0.0209      , 1.06e-23    ) -> (1e+08       , 6.74e-31    ) |
+| Ni            | 11    | (0.0209      , 1.19e-23    ) -> (1e+08       , 7.86e-31    ) |
+
+------
+
+### Macroscopic cross-sections
 
 ------
 
@@ -167,6 +277,28 @@ lambda_prim:
 
 Models: livermore_photoelectric
 
+### Microscopic cross-sections
+
+livermore_photoelectric
+
+- G4_Galactic
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| H             | 12    | (0.00099     , 1.18e-23    ) -> (1e+08       , 7.74e-42    ) |
+
+- G4_STAINLESS-STEEL
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| Fe            | 11    | (0.0209      , 2.06e-21    ) -> (1e+08       , 9.53e-35    ) |
+| Cr            | 11    | (0.0209      , 1.52e-21    ) -> (1e+08       , 6.63e-35    ) |
+| Ni            | 11    | (0.0209      , 2.72e-21    ) -> (1e+08       , 1.33e-34    ) |
+
+------
+
+### Macroscopic cross-sections
+
 ------
 
 lambda_prim:
@@ -179,6 +311,28 @@ lambda_prim:
 ## gamma rayleigh
 
 Models: livermore_rayleigh
+
+### Microscopic cross-sections
+
+livermore_rayleigh
+
+- G4_Galactic
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| H             | 12    | (0.00099     , 5.88e-25    ) -> (1e+08       , 4.63e-46    ) |
+
+- G4_STAINLESS-STEEL
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| Fe            | 11    | (0.0209      , 4.77e-23    ) -> (1e+08       , 4.04e-42    ) |
+| Cr            | 11    | (0.0209      , 3.9e-23     ) -> (1e+08       , 3.26e-42    ) |
+| Ni            | 11    | (0.0209      , 5.78e-23    ) -> (1e+08       , 4.96e-42    ) |
+
+------
+
+### Macroscopic cross-sections
 
 ------
 
@@ -201,6 +355,28 @@ lambda_prim:
 ## gamma conversion
 
 Models: bethe_heitler
+
+### Microscopic cross-sections
+
+bethe_heitler
+
+- G4_Galactic
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| H             | 12    | (0.00099     , 0           ) -> (1e+08       , 3.06e-25    ) |
+
+- G4_STAINLESS-STEEL
+
+| Element       | Size  | Endpoints (MeV, cm^2) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| Fe            | 11    | (0.0209      , 0           ) -> (1e+08       , 5.92e-24    ) |
+| Cr            | 11    | (0.0209      , 0           ) -> (1e+08       , 4.97e-24    ) |
+| Ni            | 11    | (0.0209      , 0           ) -> (1e+08       , 7.03e-24    ) |
+
+------
+
+### Macroscopic cross-sections
 
 ------
 
