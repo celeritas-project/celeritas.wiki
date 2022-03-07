@@ -8,7 +8,9 @@ Exported with `geant-exporter-cat ../test/io/data/geant-exporter-data.root > out
 | gamma             | 22          | 0          | 0          | 0           |
 | e-                | 11          | 0.510999   | -1         | 0           |
 | e+                | -11         | 0.510999   | 1          | 0           |
+| proton            | 2212        | 938.272    | 1          | 0           |
 
+info: Loaded 4 elements
 
 # Elements
 
@@ -19,6 +21,7 @@ Exported with `geant-exporter-cat ../test/io/data/geant-exporter-data.root > out
 | 2          | Ni   | 28            | 58.7       |
 | 3          | H    | 1             | 1.01       |
 
+info: Loaded 2 materials
 
 # Materials
 
@@ -35,23 +38,28 @@ Exported with `geant-exporter-cat ../test/io/data/geant-exporter-data.root > out
 | 0           | G4_Galactic                     | e+: 0.000990, 0.100000          |
 |             |                                 | e-: 0.000990, 0.100000          |
 |             |                                 | gamma: 0.000990, 0.100000       |
+|             |                                 | proton: 0.100000, 0.100000      |
 | 1           | G4_STAINLESS-STEEL              | e+: 1.228088, 0.100000          |
 |             |                                 | e-: 1.313453, 0.100000          |
 |             |                                 | gamma: 0.020923, 0.100000       |
+|             |                                 | proton: 0.100000, 0.100000      |
 
+info: Loaded 10 processes
 
 # Processes
 
-| Process        | Particle      | Models                    | Tables                   | 
-| -------------- | ------------- | ------------------------- | ------------------------ |
-| e_ioni         | e+            | moller_bhabha             | dedx, range, lambda      |
-| e_brems        | e+            | e_brems_sb                | lambda                   |
-| e_ioni         | e-            | moller_bhabha             | dedx, range, lambda      |
-| e_brems        | e-            | e_brems_sb                | lambda                   |
-| compton        | gamma         | klein_nishina             | lambda, lambda_prim      |
-| photoelectric  | gamma         | livermore_photoelectric   | lambda_prim              |
-| rayleigh       | gamma         | livermore_rayleigh        | lambda, lambda_prim      |
-| conversion     | gamma         | bethe_heitler             | lambda                   |
+| Process        | Particle      | Models                    | Tables                          |
+| -------------- | ------------- | ------------------------- | ------------------------------- |
+| e_ioni         | e+            | moller_bhabha             | dedx, range, lambda             |
+| e_brems        | e+            | e_brems_sb                | lambda                          |
+| msc            | e+            | urban_msc                 | lambda                          |
+| e_ioni         | e-            | moller_bhabha             | dedx, range, lambda             |
+| e_brems        | e-            | e_brems_sb                | lambda                          |
+| msc            | e-            | urban_msc                 | lambda                          |
+| compton        | gamma         | klein_nishina             | lambda, lambda_prim             |
+| photoelectric  | gamma         | livermore_photoelectric   | lambda_prim                     |
+| rayleigh       | gamma         | livermore_rayleigh        | lambda, lambda_prim             |
+| conversion     | gamma         | bethe_heitler             | lambda                          |
 
 ## e+ e_ioni
 
@@ -118,15 +126,15 @@ e_brems_sb
 
 | Element       | Size  | Endpoints (MeV, cm^2) |
 | ------------- | ----- | ------------------------------------------------------------ |
-| H             | 7     | (0.00099     , 1.42e-25    ) -> (1e+03       , 1.42e-25    ) |
+| H             | 7     | (0.00099     , 2.42e-25    ) -> (1e+03       , 2.42e-25    ) |
 
 - G4_STAINLESS-STEEL
 
 | Element       | Size  | Endpoints (MeV, cm^2) |
 | ------------- | ----- | ------------------------------------------------------------ |
-| Fe            | 3     | (1.23        , 0           ) -> (1e+03       , 0           ) |
-| Cr            | 3     | (1.23        , 0           ) -> (1e+03       , 0           ) |
-| Ni            | 3     | (1.23        , 0           ) -> (1e+03       , 0           ) |
+| Fe            | 3     | (1.23        , 1.02e-24    ) -> (1e+03       , 1.02e-24    ) |
+| Cr            | 3     | (1.23        , 8.69e-25    ) -> (1e+03       , 8.69e-25    ) |
+| Ni            | 3     | (1.23        , 1.17e-24    ) -> (1e+03       , 1.17e-24    ) |
 
 ------
 
@@ -140,6 +148,23 @@ lambda:
 | ------------- | ----- | ------------------------------------------------------------ |
 | log           | 78    | (0.00099     , 0           ) -> (1e+08       , 5.42e-26    ) |
 | log           | 69    | (0.0209      , 0           ) -> (1e+08       , 6.6         ) |
+
+## e+ msc
+
+Models: urban_msc
+
+### Microscopic cross-sections
+
+### Macroscopic cross-sections
+
+------
+
+lambda:
+
+| Type          | Size  | Endpoints (MeV, 1/cm) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| log           | 43    | (0.0001      , 3.65e-27    ) -> (100         , 1.4e-25     ) |
+| log           | 43    | (0.0001      , 0.092       ) -> (100         , 129         ) |
 
 ## e- e_ioni
 
@@ -206,15 +231,15 @@ e_brems_sb
 
 | Element       | Size  | Endpoints (MeV, cm^2) |
 | ------------- | ----- | ------------------------------------------------------------ |
-| H             | 7     | (0.00099     , 2.01e-25    ) -> (1e+03       , 2.01e-25    ) |
+| H             | 7     | (0.00099     , 2.5e-25     ) -> (1e+03       , 2.5e-25     ) |
 
 - G4_STAINLESS-STEEL
 
 | Element       | Size  | Endpoints (MeV, cm^2) |
 | ------------- | ----- | ------------------------------------------------------------ |
-| Fe            | 3     | (1.31        , 7.35e-27    ) -> (1e+03       , 7.35e-27    ) |
-| Cr            | 3     | (1.31        , 5.95e-27    ) -> (1e+03       , 5.95e-27    ) |
-| Ni            | 3     | (1.31        , 8.93e-27    ) -> (1e+03       , 8.93e-27    ) |
+| Fe            | 3     | (1.31        , 1.3e-24     ) -> (1e+03       , 1.3e-24     ) |
+| Cr            | 3     | (1.31        , 1.1e-24     ) -> (1e+03       , 1.1e-24     ) |
+| Ni            | 3     | (1.31        , 1.52e-24    ) -> (1e+03       , 1.52e-24    ) |
 
 ------
 
@@ -228,6 +253,23 @@ lambda:
 | ------------- | ----- | ------------------------------------------------------------ |
 | log           | 78    | (0.00099     , 0           ) -> (1e+08       , 5.42e-26    ) |
 | log           | 69    | (0.0209      , 0           ) -> (1e+08       , 6.6         ) |
+
+## e- msc
+
+Models: urban_msc
+
+### Microscopic cross-sections
+
+### Macroscopic cross-sections
+
+------
+
+lambda:
+
+| Type          | Size  | Endpoints (MeV, 1/cm) |
+| ------------- | ----- | ------------------------------------------------------------ |
+| log           | 43    | (0.0001      , 6.41e-27    ) -> (100         , 1.4e-25     ) |
+| log           | 43    | (0.0001      , 0.238       ) -> (100         , 129         ) |
 
 ## gamma compton
 
@@ -364,15 +406,15 @@ bethe_heitler
 
 | Element       | Size  | Endpoints (MeV, cm^2) |
 | ------------- | ----- | ------------------------------------------------------------ |
-| H             | 12    | (0.00099     , 0           ) -> (1e+08       , 3.06e-25    ) |
+| H             | 9     | (1.02        , 3.28e-27    ) -> (1e+08       , 3.06e-25    ) |
 
 - G4_STAINLESS-STEEL
 
 | Element       | Size  | Endpoints (MeV, cm^2) |
 | ------------- | ----- | ------------------------------------------------------------ |
-| Fe            | 11    | (0.0209      , 0           ) -> (1e+08       , 5.92e-24    ) |
-| Cr            | 11    | (0.0209      , 0           ) -> (1e+08       , 4.97e-24    ) |
-| Ni            | 11    | (0.0209      , 0           ) -> (1e+08       , 7.03e-24    ) |
+| Fe            | 9     | (1.02        , 1.46e-24    ) -> (1e+08       , 5.92e-24    ) |
+| Cr            | 9     | (1.02        , 1.25e-24    ) -> (1e+08       , 4.97e-24    ) |
+| Ni            | 9     | (1.02        , 1.69e-24    ) -> (1e+08       , 7.03e-24    ) |
 
 ------
 
@@ -387,6 +429,7 @@ lambda:
 | log           | 147   | (1.02        , 0           ) -> (1e+08       , 1.83e-26    ) |
 | log           | 147   | (1.02        , 0           ) -> (1e+08       , 0.508       ) |
 
+info: Loaded 5 volumes
 
 # Volumes
 
