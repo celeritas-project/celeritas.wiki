@@ -17,6 +17,8 @@
 - [ ] Add [extra short-circuiting logic](https://github.com/celeritas-project/celeritas/pull/209#discussion_r611152570) in `use_integral_xs`
 - [ ] Specialize `celeritas::min` and `::max` to use `std::fmin`/`fmax` for real numbers -- it uses a builtin instruction rather than a conditional.
 - [ ] Add a size_type template parameter for Span so we can use 32-bit 
+- [ ] Try using [binary search instead of linear search](https://github.com/celeritas-project/celeritas/pull/440#discussion_r905596002) on micro xs CDFs
+- [ ] Reduce memory usage by [dropping micro xs CDF data from the last element](https://github.com/celeritas-project/celeritas/pull/440#discussion_r905935082)
 
 Reviewing the CUDA best practices guide hints at a few other potentials:
 - [ ] Use signed integers for indexing, rather than unsigned, so the compiler doesn't have to worry about overflow
