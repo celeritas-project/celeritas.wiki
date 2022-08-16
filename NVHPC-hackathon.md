@@ -130,3 +130,18 @@ celeritas: cuda error: the provided PTX was compiled with an unsupported toolcha
 ```
 
 (this was because I had the wrong arch and had CUDA enabled)
+
+## Offloading launchers
+
+Changing all the OpenMP loops to use `std::for_each(std::execution::par_unseq, ...)` gives a compiler error on InitTracks.cc:
+
+```
+[26/375] Building CXX object src/CMakeFiles/celeritas.dir/celeritas/track/generated/InitTracks.cc.o
+FAILED: src/CMakeFiles/celeritas.dir/celeritas/track/generated/InitTracks.cc.o 
+/packages/nvhpc/22.5_cuda11.7/Linux_x86_64/22.5/compilers/bin/nvc++ -Dceleritas_EXPORTS -I/home/users/romano/celeritas/src -I/storage/warpspeed/scratch/romano/build-base/src -isystem /storage/packages/nvhpc/22.5_cuda11.7/Linux_x86_64/22.5/cuda/11.7/include -isystem /home/users/s3j/spack/var/spack/environments/celeritas-nvhpc/.spack-env/view/include -stdpar -Minfo -g -O0 -fPIC --c++14 -MD -MT src/CMakeFiles/celeritas.dir/celeritas/track/generated/InitTracks.cc.o -MF src/CMakeFiles/celeritas.dir/celeritas/track/generated/InitTracks.cc.o.d -o src/CMakeFiles/celeritas.dir/celeritas/track/generated/InitTracks.cc.o -c /home/users/romano/celeritas/src/celeritas/track/generated/InitTracks.cc
+celeritas::generated::init_tracks(const celeritas::CoreRef<(celeritas::MemSpace)0> &, const celeritas::TrackInitStateData<(celeritas::Ownership)1, (celeritas::MemSpace)0> &, unsigned int):
+     31, stdpar: Generating NVIDIA GPU code
+         31, std::for_each with std::execution::par_unseq policy parallelized on GPU
+NVC++-F-0155-Compiler failed to translate accelerator region (see -Minfo messages): Unsupported procedure (/home/users/romano/celeritas/src/celeritas/track/generated/InitTracks.cc: 1)
+NVC++/x86-64 Linux 22.5-0: compilation aborted
+```
