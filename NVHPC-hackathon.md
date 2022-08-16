@@ -5,7 +5,7 @@
 
 # Environment
 
-TODO: add to scripts/env/saturn.sh and add cmake presets
+~TODO: add to scripts/env/saturn.sh and add cmake presets~ done
 
 ```
 module load cmake nvhpc 
@@ -90,7 +90,7 @@ $ initial-cmake.sh -f -b /storage/warpspeed/scratch/s3j/build-geant4 -p /home/us
 
 # Errors
 
-## Geant4 build
+## FIXED: Geant4 build
 
 Bad thread-local attributes:
 ```
@@ -101,6 +101,7 @@ Bad thread-local attributes:
 "/tmp/s3j/spack-stage/spack-stage-geant4-11.0.2-7dcvmghd6n6rnnglmgvigabdhifmk2cs/spack-src/source/processes/electromagnetic/dna/management/include/G4Octree.icc", line 35: error: thread-local storage class is not valid here
   G4ThreadLocal G4Allocator<OCTREE>* OCTREE::fgAllocator = nullptr;
 ```
+**Worked around by disabling threads.**
 
 Excessive recursion from a questionable hack to add "extensible enums":
 ```
@@ -120,8 +121,11 @@ Excessive recursion from a questionable hack to add "extensible enums":
             instantiation of class "G4Number<N> [with N=254]" at line 79
             instantiation of class "G4Number<N> [with N=255]" at line 79 of "/tmp/s3j/spack-stage/spack-stage-geant4-11.0.2-7dcvmghd6n6rnnglmgvigabdhifmk2cs/spack-src/source/processes/electromagnetic/dna/molecules/management/include/G4VMolecularDissociationDisplacer.hh"
 ```
+**Fixed by adding `-Wc,--pending_instantiations`**
 
-## Runtime
+See https://github.com/spack/spack/pull/32185
+
+## FIXED: Runtime PTX error
 
 ```
 [  FAILED  ] Device failed to initialize: /home/users/s3j/.local/src/celeritas/src/corecel/sys/Device.cc:237:
@@ -130,6 +134,19 @@ celeritas: cuda error: the provided PTX was compiled with an unsupported toolcha
 ```
 
 (this was because I had the wrong arch and had CUDA enabled)
+
+## FIXED: uniform grid test failure
+
+The tests were just a bit too picky.
+
+```
+    In that test UniformGridData::from_bounds(log(1e1.0, log(1e5), 6);
+    the delta ends up between approximately log(10) but on one compiler (pgi) it is
+    2.3025850929940455 while on another compiler (gcc) we get
+    2.3025850929940459 (final bit is different by one).
+```
+
+see 2e04478ea9831b5222d6ac53374f333d1cfa7677
 
 ## Offloading launchers
 
