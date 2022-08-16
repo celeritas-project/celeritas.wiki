@@ -16,6 +16,8 @@ spack env activate celeritas-nvhpc
 
 # Setup
 
+## Spack installation
+
 Config:
 ```yaml
 config:
@@ -43,6 +45,48 @@ $ spack compiler find --scope=site
 ```
 
 (also `module load llvm` and `spack external find llvm python`, and run `./scripts/dev/install-commit-hooks.sh`)
+
+Add the spack environment and trim it down:
+```
+$ cat spack.yaml
+spack:
+  specs:
+  - geant4@11 %nvhpc
+  - googletest %nvhpc
+  - hepmc3 %nvhpc
+  - nlohmann-json %nvhpc
+  view: true
+  concretizer:
+    unify: true
+  packages:
+    xerces-c:
+      variants: netaccessor=none
+    all:
+      compiler: [nvhpc]
+      providers:
+        blas: [openblas]
+        lapack: [openblas]
+      variants: cxxstd=17
+```
+
+- The manual `%nvhpc` is due to a spack bug reported in https://github.com/spack/spack/issues/32170
+- Use https://github.com/spack/spack/pull/32171 for google test cxx standard
+
+## Manual build of geant4
+
+Append `/storage/users/s3j/spack/share/spack/modules/linux-ubuntu20.04-cascadelake` to `MODULEPATH`, run `spack module tcl refresh -y` to regenerate.
+
+Check out geant4 11.0.2
+
+```console
+$ module load xerces-c-3.2.3-nvhpc-22.5-q6gsmka expat-2.4.8-nvhpc-22.5-3fw46xw geant4-data-11.0.0-nvhpc-22.5-thqh346
+$ mkdir -p /home/users/s3j/geant4/share/Geant4-11.0.2/
+$ ln -s /storage/users/s3j/spack/opt/spack/linux-ubuntu20.04-cascadelake/geant4-data/11.0.0/thqh346/share/geant4-data-11.0.0 /home/users/s3j/geant4/share/Geant4-11.0.2/data
+$ initial-cmake.sh -f -b /storage/warpspeed/scratch/s3j/build-geant4 -p /home/users/s3j/geant4 . -DGEANT4_USE_GDML:BOOL=ON
++ exec cmake -G Ninja -DCMAKE_INSTALL_PREFIX:PATH=/home/users/s3j/geant4 -DCMAKE_EXPORT_COMPILE_COMMANDS:BOOL=ON -DGEANT4_USE_GDML:BOOL=ON /home/users/s3j/.local/src/geant4/.
+...
+```
+
 
 # Errors
 
@@ -75,4 +119,12 @@ Excessive recursion from a questionable hack to add "extensible enums":
             instantiation of class "G4Number<N> [with N=253]" at line 79
             instantiation of class "G4Number<N> [with N=254]" at line 79
             instantiation of class "G4Number<N> [with N=255]" at line 79 of "/tmp/s3j/spack-stage/spack-stage-geant4-11.0.2-7dcvmghd6n6rnnglmgvigabdhifmk2cs/spack-src/source/processes/electromagnetic/dna/molecules/management/include/G4VMolecularDissociationDisplacer.hh"
+```
+
+## Runtime
+
+```
+[  FAILED  ] Device failed to initialize: /home/users/s3j/.local/src/celeritas/src/corecel/sys/Device.cc:237:
+celeritas: cuda error: the provided PTX was compiled with an unsupported toolchain.
+    cudaFree(nullptr)
 ```
