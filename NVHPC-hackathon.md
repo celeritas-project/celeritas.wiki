@@ -128,3 +128,5 @@ Excessive recursion from a questionable hack to add "extensible enums":
 celeritas: cuda error: the provided PTX was compiled with an unsupported toolchain.
     cudaFree(nullptr)
 ```
+
+(this was because I had the wrong arch and had CUDA enabled)
