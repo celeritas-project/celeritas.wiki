@@ -59,8 +59,8 @@ We want to maximize the number of tracks running in parallel. I assume we determ
 1. Events on the CPU generate many primaries, equal to the number of empty "slots" in the device track vector.
 2. These primaries are memcpy'd over to the GPU as "track initializers", and a kernel constructs track states for each corresponding empty slot.
 3. When a particle undergoes an Interaction it may allocate and emit secondaries.  Each Secondary object is a very thin reference to its parent ("mother" in Geant4 parlance) track plus the new direction/energy/identity of the particle. The resulting Interaction object is a change  of state to the current track.
-4. Secondaries are pruned based on user-provided cutoffs for particle types, and post-interaction tracks are alsos pruned.
-5. Post-interaction tracks are pruned basesd on cutoffs.
+4. Secondaries are pruned based on user-provided cutoffs for particle types, and post-interaction tracks are also pruned.
+5. Post-interaction tracks are pruned based on cutoffs.
 6. Surviving secondaries create "track initializers" from their parent tracks.
 7. Tracks that have cutoffs applied or exiting the world are "killed", leaving new slots to be filled in with the next iteration of track initializers.
 
