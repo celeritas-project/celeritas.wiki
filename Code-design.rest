@@ -103,8 +103,7 @@ RngEngine
 Distributions
 
 - All have constructors that take the distribution parameters, and have an
-  ``operator()`` that returns a ``result_type`` given an ``template<class
-  Engine>``.
+  ``operator()`` that returns a ``result_type`` given a ``template<class Engine>``.
 
 
 Geometry
