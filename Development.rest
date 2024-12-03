@@ -1,1 +1,1 @@
-Moved to https://github.com/celeritas-project/celeritas/blob/master/doc/appendices/development.rst
+Moved to https://github.com/celeritas-project/celeritas/blob/develop/CONTRIBUTING.rst
