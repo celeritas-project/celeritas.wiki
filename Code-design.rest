@@ -1,1 +1,0 @@
-Moved to https://celeritas-project.github.io/celeritas/user/index.html#implementation and other resources.
