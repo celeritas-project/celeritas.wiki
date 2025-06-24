@@ -25,3 +25,7 @@ Reviewing the CUDA best practices guide hints at a few other potentials:
 - [ ] Instead of sampling on `[0, 2pi)`, provide a function/functor that does the rotate-from-spherical by sampling on `[0, 1)` and using the special `sinpi` and `cospi` functions. (Note: use `Quantity<Turn>` for that version to overload.)
 - [x] For CUDA >= 11.2 [there is a `__builtin_assume` function](https://developer.nvidia.com/blog/boosting-productivity-and-performance-with-the-nvidia-cuda-11-2-c-compiler/) for hinting to the compiler. This could be added to the `Container` for array access hints, etc, *and* it also used as a replacement for the `ASSERT` macros when debugging is disabled: though many assertions like bounds and nullptr checking are already "assumed" by the compiler. We'd probably want another category of assertions if there was solid evidence for potential speedup.
 - [ ] Add alignment support when building `Collection`s
+
+Scalability:
+- [ ] equal_range search for optical surface: https://github.com/celeritas-project/celeritas/pull/1812#discussion_r2162544259
+- [ ] hash tables for faster lookup of optical surfaces
